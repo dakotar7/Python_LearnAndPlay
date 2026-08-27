@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.nuitka-cache/
+nuitka-crash-report.xml
+.test_progress.json
+developer-progress.json
+dist/*.build/
+dist/*.dist/
+dist/*.onefile-build/
