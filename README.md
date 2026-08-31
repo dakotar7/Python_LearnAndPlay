@@ -15,13 +15,13 @@ Progress saves automatically to `%LOCALAPPDATA%\PythonPowerLab\progress.json`.
 
 ## Learning path
 
-1. **Block Builder Academy** — coordinates, function calls, variables, loops, conditions,
+1. **Block Builder Academy**: coordinates, function calls, variables, loops, conditions,
    and reusable functions.
-2. **Robot Algorithm Range** — sequences, debugging, state, Boolean conditions, while
+2. **Robot Algorithm Range**: sequences, debugging, state, Boolean conditions, while
    loops, and algorithm decomposition.
-3. **Galactic Simulation Institute** — numeric variables, vectors, frame-update loops,
+3. **Galactic Simulation Institute**: numeric variables, vectors, frame-update loops,
    measurement, objects, collections, and emergent systems.
-4. **Creature Data Research Lab** — attributes, hypotheses, probability, averages,
+4. **Creature Data Research Lab**: attributes, hypotheses, probability, averages,
    filtering collections, and controlled experiments.
 
 Every lab has 24 academy missions arranged into four chapters, plus an unrestricted sandbox.
