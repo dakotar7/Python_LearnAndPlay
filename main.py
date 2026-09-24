@@ -1,18 +1,17 @@
 """Launch the Python Power Lab."""
 
 import sys
+import logging
 
-from PySide6 import QtCore
-from PySide6.QtWidgets import QApplication
-
-from powerlab.app import PowerLab
-from powerlab.theme import APP_STYLE
+from powerlab.diagnostics import setup_logging, qt_message_handler
 
 _PYSIDE_PROTECTED_SLOTS: list[object] = []
 
 
 def _restore_nuitka_signal_compatibility() -> None:
     """Replace Nuitka's Python 3.13-incompatible callback inspector."""
+    from PySide6 import QtCore
+
     connect_globals = getattr(QtCore.SignalInstance.connect, "__globals__", {})
     disconnect_globals = getattr(QtCore.SignalInstance.disconnect, "__globals__", {})
     original_connect = connect_globals.get("orig_connect")
@@ -53,6 +52,16 @@ def _restore_nuitka_signal_compatibility() -> None:
 
 
 def main() -> int:
+    setup_logging()
+    logger = logging.getLogger("powerlab")
+    logger.info("Importing Qt and application modules")
+    from PySide6 import QtCore, __version__ as pyside_version
+    from PySide6.QtWidgets import QApplication
+    QtCore.qInstallMessageHandler(qt_message_handler)
+    from powerlab.app import PowerLab
+    from powerlab.theme import APP_STYLE
+
+    logger.info("Creating QApplication; PySide6=%s; Qt=%s", pyside_version, QtCore.qVersion())
     app = QApplication(sys.argv)
     # Nuitka injects a legacy PySide6 callback-protection wrapper. On Python 3.13
     # that wrapper can raise SystemError while inspecting compiled bound methods.
@@ -61,9 +70,13 @@ def main() -> int:
     _restore_nuitka_signal_compatibility()
     app.setApplicationName("Python Power Lab")
     app.setStyleSheet(APP_STYLE)
+    logger.info("Constructing main window")
     window = PowerLab()
     window.show()
-    return app.exec()
+    logger.info("Main window shown; entering event loop")
+    result = app.exec()
+    logger.info("Application exited; code=%s", result)
+    return result
 
 
 if __name__ == "__main__":

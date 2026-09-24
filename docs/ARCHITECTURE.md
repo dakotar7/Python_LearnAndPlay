@@ -43,6 +43,12 @@ does not overwrite learner progress. Tests override the path with
 
 ## Packaging
 
+`powerlab/diagnostics.py` configures per-launch file logging before `main.py` imports Qt
+or application modules. It uses Local AppData (temporary-directory fallback), keeps the
+latest 10 logs, and installs Python exception hooks and a Qt message handler. A separate
+open file handle supports best-effort `faulthandler` output without console access.
+This diagnostic output is separate from learner persistence managed by `ProgressStore`.
+
 Nuitka compiles `main.py` in one-file mode and enables its PySide6 plugin. Qt libraries and
 platform plugins are discovered from the selected conda environment. No source assets need to
 be copied into the package.

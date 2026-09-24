@@ -86,6 +86,34 @@ conda run -n PythonPowerLab_build python -m unittest discover -s tests -v
 The test suite includes offscreen GUI smoke tests, so it checks that the application
 pages and all 96 missions render without opening a visible game window.
 
+## Startup logs and troubleshooting the EXE
+
+Version **3.0.2.0** is the Windows x64 compatibility build. Its application and one-file
+launcher target baseline x64 rather than the build machine's CPU. Use this version instead
+of 3.0.0.0 or 3.0.1.0 when investigating an illegal-instruction (`0xc000001d`) startup crash.
+
+Each launch creates a timestamped log automatically in:
+
+```text
+%LOCALAPPDATA%\PythonPowerLab\logs
+```
+
+Paste that path into File Explorer's address bar. If the game does not open, send the
+newest `powerlab-*.log` file with your Windows version and a description of what happened.
+The folder is created without administrator rights, outside the downloaded EXE's folder.
+The latest 10 launch logs are retained; progress saves are separate and are not removed.
+If that location is not writable, logs fall back to `%TEMP%\PythonPowerLab\logs`.
+
+Logs include startup milestones, Python/Qt versions, Qt warnings, and unhandled exception
+tracebacks. They may contain local file paths; review them before sharing publicly.
+Logging begins when Python starts: Windows blocking the EXE, one-file extraction failures,
+or a failure before Python starts may leave no log. Native crash traces are best effort.
+
+The Windows x64 EXE may also require the
+[Microsoft Visual C++ x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+on PCs where its runtime libraries are not already installed. Python and Conda are not
+required to run the EXE.
+
 ## Learning path
 
 1. **Block Builder Academy**: coordinates, function calls, variables, loops, conditions,
